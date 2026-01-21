@@ -3,7 +3,6 @@ from sqlalchemy.orm import Session
 from database import get_db
 import database_model
 from pydantic_schema import empCreate, showempCreate
-#from routers.auth_oauth2 import get_current_user
 from sqlalchemy.exc import SQLAlchemyError,IntegrityError,DataError
 from fastapi import HTTPException
 from routers.auth_roles import require_hr_user ,require_manager_or_hr
@@ -71,32 +70,4 @@ def del_emp(id,db:Session =Depends(get_db),current_user: database_model.User = D
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-# @router.get('/user/{id}',response_model = list[showempCreate])
-# def get_users_emps(id:int,db:Session = Depends(get_db)):
-#     user = db.query(database_model.User).filter(database_model.User.id == id).first()
-#     return user.empolyees
-
-
-
-
-# #to show all data it by id
-# @router.get('/{id}')
-# def callby_id(id,db:Session =Depends(get_db)):
-#     id_called = db.query(database_model.Emp).filter(database_model.Emp.id == id).first()
-#     return id_called
 
