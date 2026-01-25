@@ -11,7 +11,16 @@ router = APIRouter(
     tags=["Users"]
 )
 
-#API for user 
+#API for user
+
+"TO FETCH ALL THE USERS"
+@router.get('/')
+def all_users(db:Session =Depends(get_db)):
+    user =db.query(database_model.User).all()
+    return user
+
+
+"TO LOGIN"
 @router.post('/') #response_model = showuser
 def create_user(user_data: createuser, db: Session = Depends(get_db)):
     print("RAW REQUEST BODY:", user_data)                      # print full object
